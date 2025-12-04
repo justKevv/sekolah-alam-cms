@@ -4,6 +4,7 @@ export const featuredContent = defineType({
   name: 'featured',
   title: 'Homepage Settings',
   type: 'document',
+  __experimental_omnisearch_visibility: false,
   fields: [
     defineField({
       name: 'title',
