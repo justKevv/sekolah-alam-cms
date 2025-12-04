@@ -15,18 +15,18 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/vision": "^4.20.0",
-    "react": "^19.1",
-    "react-dom": "^19.1",
-    "sanity": "^4.20.0",
-    "styled-components": "^6.1.18"
+    "@sanity/vision": "^4.20.3",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "sanity": "^4.20.3",
+    "styled-components": "^6.1.19"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^5.0.2",
-    "@types/react": "^19.1",
-    "eslint": "^9.28",
-    "prettier": "^3.5",
-    "typescript": "^5.8"
+    "@types/react": "^19.2.7",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3"
   },
   "prettier": {
     "semi": false,
