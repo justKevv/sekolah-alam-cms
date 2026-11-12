@@ -10,7 +10,7 @@ export const featuredContent = defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
-      initialValue: 'Homepage Featured Content',
+      initialValue: 'Homepage Content',
     }),
     
     defineField({
@@ -28,6 +28,20 @@ export const featuredContent = defineType({
             { type: "opini" },
             { type: "blog" },
           ]
+        }
+      ]
+    }),
+
+    defineField({
+      name: 'communityImage',
+      title: 'Community Image (MAX 5)',
+      type: 'array',
+      validation: (rule) => rule.max(5),
+      description: 'Upload up to 5 community images for the homepage',
+      of: [
+        {
+          type: 'image',
+          options: {hotspot: true},
         }
       ]
     })
