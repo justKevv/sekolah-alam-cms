@@ -3,7 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
 
-const singletonTypes = new Set(['featured', 'guruYangMenginspirasi', 'alumni', 'sahabatSai', 'lokusSai', 'kegiatan', 'unitUsaha'])
+const singletonTypes = new Set(['featured', 'guruYangMenginspirasi', 'alumni', 'sahabatSai', 'lokusSai', 'kegiatan', 'unitUsaha', 'aboutPage'])
 const singletonActions = new Set(['publish', 'discardChanges', 'restore'])
 
 export default defineConfig({

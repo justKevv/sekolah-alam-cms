@@ -12,6 +12,14 @@ export const structure: StructureResolver = (S) =>
             .documentId('homepageSettings'),
         ),
       
+      S.listItem()
+        .title('About Page')
+        .child(
+          S.document()
+            .schemaType('aboutPage')
+            .documentId('aboutContent'),
+        ),
+
       S.divider(),
       
       S.listItem()

@@ -11,5 +11,8 @@ import {programType} from "./programType";
 import {kegiatanType} from "./kegiatanType";
 import {karyaType} from "./karyaType";
 import {unitUsahaType} from "./unitUsahaType";
+import {aboutPageType} from "./aboutPageType";
+import {aboutSectionType} from "./aboutSectionType";
+import {aboutPersonType} from "./aboutPersonType";
 
-export const schemaTypes = [newsType, articleType, opinionType, blogType, featuredContent, guruType, alumniType, sahabatSaiType, lokusSaiType, programType, kegiatanType, karyaType, unitUsahaType]
+export const schemaTypes = [newsType, articleType, opinionType, blogType, featuredContent, guruType, alumniType, sahabatSaiType, lokusSaiType, programType, kegiatanType, karyaType, unitUsahaType, aboutPageType, aboutSectionType, aboutPersonType]
