@@ -129,4 +129,14 @@ export const structure: StructureResolver = (S) =>
                 ),
             ]),
         ),
+
+      S.divider(),
+
+      S.listItem()
+        .title('Social Settings')
+        .child(
+          S.document()
+            .schemaType('socialSettings')
+            .documentId('socialSettingsContent'),
+        ),
     ])
