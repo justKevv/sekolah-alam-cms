@@ -21,7 +21,23 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.divider(),
-      
+
+      S.listItem()
+        .title('School of life')
+        .child(
+          S.list()
+            .title('School of life')
+            .items([
+              S.listItem()
+                .title('Sekolah')
+                .child(
+                  S.document()
+                    .schemaType('sekolah')
+                    .documentId('sekolahContent'),
+                ),
+            ]),
+        ),
+
       S.listItem()
         .title('Impactful Actions')
         .child(
