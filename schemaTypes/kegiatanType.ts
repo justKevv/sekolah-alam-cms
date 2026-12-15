@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const kegiatanType = defineType({
   name: 'kegiatan',
@@ -7,10 +8,12 @@ export const kegiatanType = defineType({
   fields: [
     defineField({
       name: 'yangAkanDatang',
+      title: 'Yang Akan Datang',
       type: 'object',
       fields: [
         defineField({
           name: 'images',
+          title: 'Images',
           type: 'array',
           of: [
             {
@@ -18,7 +21,8 @@ export const kegiatanType = defineType({
               fields: [
                 defineField({
                   name: 'alt',
-                  type: 'string',
+                  title: 'Alternative Text',
+                  type: 'internationalizedArrayString',
                 }),
               ],
             },
@@ -28,6 +32,7 @@ export const kegiatanType = defineType({
     }),
     defineField({
       name: 'kegiatanTerlaksana',
+      title: 'Kegiatan Terlaksana',
       type: 'array',
       of: [
         {
@@ -40,15 +45,17 @@ export const kegiatanType = defineType({
             }),
             defineField({
               name: 'title',
-              type: 'string',
+              title: 'Title',
+              type: 'internationalizedArrayString',
             }),
             defineField({
               name: 'description',
-              type: 'array',
-              of: [{type: 'block'}],
+              title: 'Description',
+              type: 'internationalizedArrayLocalizedPortableText',
             }),
             defineField({
               name: 'images',
+              title: 'Images',
               type: 'array',
               of: [
                 {
@@ -56,13 +63,34 @@ export const kegiatanType = defineType({
                   fields: [
                     defineField({
                       name: 'alt',
-                      type: 'string',
+                      title: 'Alternative Text',
+                      type: 'internationalizedArrayString',
                     }),
                   ],
                 },
               ],
             }),
           ],
+          preview: {
+            select: {
+              title: 'title',
+              dateAdded: 'dateAdded',
+              media: 'images.0',
+            },
+            prepare({title, dateAdded, media}) {
+              const timestamp = typeof dateAdded === 'string' ? Date.parse(dateAdded) : Number.NaN
+
+              return {
+                title: localizedPreviewValue(title) || 'Kegiatan terlaksana',
+                subtitle: Number.isFinite(timestamp)
+                  ? new Intl.DateTimeFormat('id-ID', {dateStyle: 'long'}).format(
+                      new Date(timestamp),
+                    )
+                  : undefined,
+                media,
+              }
+            },
+          },
         },
       ],
     }),

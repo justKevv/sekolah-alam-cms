@@ -9,7 +9,10 @@
     "start": "sanity start",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "deploy-graphql": "sanity graphql deploy"
+    "deploy-graphql": "sanity graphql deploy",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "bun test"
   },
   "keywords": [
     "sanity"
@@ -17,18 +20,21 @@
   "dependencies": {
     "@sanity/cli": "^8.28.2",
     "@sanity/ui": "^4.4.12",
-    "@sanity/vision": "^6.24.0",
+    "@sanity/vision": "^6.28.0",
     "install": "^0.13.0",
     "react": "^19.2.2",
     "react-dom": "^19.2.2",
-    "sanity": "^6.24.0",
+    "sanity": "^6.28.0",
+    "sanity-plugin-internationalized-array": "^5.3.10",
     "sanity-plugin-maplibre": "^0.1.2",
     "styled-components": "^6.1.19"
   },
   "devDependencies": {
     "@sanity/eslint-config-studio": "^5.0.2",
+    "@types/bun": "^1.4.5",
     "@types/react": "^19.2.7",
     "eslint": "^9.39.1",
+    "groq-js": "^2.0.1",
     "prettier": "^3.7.4",
     "typescript": "^5.9.3"
   },

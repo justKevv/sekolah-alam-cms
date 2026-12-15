@@ -1,13 +1,16 @@
 import {defineField, defineType} from 'sanity'
+import {sharedSlugField} from './documentIdentity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const newsType = defineType({
   name: 'berita',
   title: 'Berita',
   type: 'document',
   fields: [
+    ...sharedSlugField(),
     defineField({
       name: 'title',
-      type: 'string',
+      type: 'internationalizedArrayString',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -22,8 +25,13 @@ export const newsType = defineType({
     }),
     defineField({
       name: 'body',
-      type: 'array',
-      of: [{type: 'block'}],
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
   ],
+  preview: {
+    select: {title: 'title', media: 'image'},
+    prepare({title, media}) {
+      return {title: localizedPreviewValue(title) || 'Untitled news', media}
+    },
+  },
 })

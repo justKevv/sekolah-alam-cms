@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const sahabatSaiType = defineType({
   name: 'sahabatSai',
@@ -7,11 +8,12 @@ export const sahabatSaiType = defineType({
   fields: [
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'gallery',
+      title: 'Gallery',
       type: 'array',
       of: [
         defineField({
@@ -21,13 +23,15 @@ export const sahabatSaiType = defineType({
           fields: [
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               validation: (rule) => rule.required(),
-              options: { hotspot: true }
+              options: {hotspot: true},
             }),
             defineField({
               name: 'alt',
-              type: 'string',
+              title: 'Alternative Text',
+              type: 'internationalizedArrayString',
             }),
           ],
           preview: {
@@ -35,25 +39,33 @@ export const sahabatSaiType = defineType({
               media: 'image',
               title: 'alt',
             },
+            prepare: ({media, title}) => ({
+              media,
+              title: localizedPreviewValue(title) || 'Gallery image',
+            }),
           },
         }),
       ],
     }),
     defineField({
       name: 'partners',
+      title: 'Partners',
       type: 'array',
       of: [
         defineField({
           name: 'partner',
+          title: 'Partner',
           type: 'object',
           fields: [
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               fields: [
                 defineField({
                   name: 'alt',
-                  type: 'string',
+                  title: 'Alternative Text',
+                  type: 'internationalizedArrayString',
                 }),
               ],
             }),
@@ -62,5 +74,5 @@ export const sahabatSaiType = defineType({
       ],
     }),
   ],
-  preview: { prepare: () => ({title: 'Sahabat SAI'}) },
+  preview: {prepare: () => ({title: 'Sahabat SAI'})},
 })

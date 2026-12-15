@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const lokusSaiType = defineType({
   name: 'lokusSai',
@@ -7,11 +8,12 @@ export const lokusSaiType = defineType({
   fields: [
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'gallery',
+      title: 'Gallery',
       type: 'array',
       of: [
         defineField({
@@ -21,17 +23,29 @@ export const lokusSaiType = defineType({
           fields: [
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'alt',
-              type: 'string',
+              title: 'Alternative Text',
+              type: 'internationalizedArrayString',
             }),
           ],
+          preview: {
+            select: {
+              media: 'image',
+              title: 'alt',
+            },
+            prepare: ({media, title}) => ({
+              media,
+              title: localizedPreviewValue(title) || 'Gallery image',
+            }),
+          },
         }),
       ],
     }),
   ],
-  preview: { prepare: () => ({title: 'Lokus SAI'}) },
+  preview: {prepare: () => ({title: 'Lokus SAI'})},
 })

@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const alumniType = defineType({
   name: 'alumni',
@@ -7,11 +8,12 @@ export const alumniType = defineType({
   fields: [
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'gallery',
+      title: 'Gallery',
       type: 'array',
       of: [
         defineField({
@@ -21,12 +23,14 @@ export const alumniType = defineType({
           fields: [
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'alt',
-              type: 'string',
+              title: 'Alternative Text',
+              type: 'internationalizedArrayString',
             }),
           ],
           preview: {
@@ -34,12 +38,17 @@ export const alumniType = defineType({
               media: 'image',
               title: 'alt',
             },
+            prepare: ({media, title}) => ({
+              media,
+              title: localizedPreviewValue(title) || 'Gallery image',
+            }),
           },
         }),
       ],
     }),
     defineField({
       name: 'alumni',
+      title: 'Alumni',
       type: 'array',
       of: [
         defineField({
@@ -49,28 +58,42 @@ export const alumniType = defineType({
           fields: [
             defineField({
               name: 'name',
+              title: 'Name',
               type: 'string',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'journey',
-              type: 'string',
+              title: 'Journey',
+              type: 'internationalizedArrayString',
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               fields: [
                 defineField({
                   name: 'alt',
-                  type: 'string',
+                  title: 'Alternative Text',
+                  type: 'internationalizedArrayString',
                 }),
               ],
             }),
           ],
+          preview: {
+            select: {
+              title: 'name',
+              media: 'image',
+            },
+            prepare: ({title, media}) => ({
+              title: title || 'Untitled alumni',
+              media,
+            }),
+          },
         }),
       ],
     }),
   ],
-  preview: { prepare: () => ({title: 'Alumni'}) },
+  preview: {prepare: () => ({title: 'Alumni'})},
 })

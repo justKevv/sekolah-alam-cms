@@ -1,13 +1,17 @@
 import {defineField, defineType} from 'sanity'
+import {sharedSlugField} from './documentIdentity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const karyaType = defineType({
   name: 'karya',
   title: 'Karya',
   type: 'document',
   fields: [
+    ...sharedSlugField(),
     defineField({
       name: 'title',
-      type: 'string',
+      title: 'Title',
+      type: 'internationalizedArrayString',
     }),
     defineField({
       name: 'dateAdded',
@@ -16,21 +20,24 @@ export const karyaType = defineType({
     }),
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'image',
+      title: 'Image',
       type: 'image',
       fields: [
         defineField({
           name: 'alt',
-          type: 'string',
+          title: 'Alternative Text',
+          type: 'internationalizedArrayString',
         }),
       ],
     }),
     defineField({
       name: 'karyas',
+      title: 'Tracks / items',
       type: 'array',
       of: [
         {
@@ -39,10 +46,12 @@ export const karyaType = defineType({
           fields: [
             defineField({
               name: 'title',
-              type: 'string',
+              title: 'Title',
+              type: 'internationalizedArrayString',
             }),
             defineField({
               name: 'link',
+              title: 'Link',
               type: 'string',
             }),
           ],
@@ -57,7 +66,7 @@ export const karyaType = defineType({
     },
     prepare({title, media}) {
       return {
-        title: title || 'Untitled karya',
+        title: localizedPreviewValue(title) || 'Untitled karya',
         media,
       }
     },

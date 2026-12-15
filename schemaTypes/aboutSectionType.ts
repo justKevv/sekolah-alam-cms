@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const aboutSectionType = defineType({
   name: 'aboutSection',
@@ -8,7 +9,7 @@ export const aboutSectionType = defineType({
     defineField({
       name: 'title',
       title: 'Title',
-      type: 'string',
+      type: 'internationalizedArrayString',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -26,7 +27,7 @@ export const aboutSectionType = defineType({
     prepare({title, people}) {
       const count = people?.length ?? 0
       return {
-        title: title || 'Untitled',
+        title: localizedPreviewValue(title) || 'Untitled',
         subtitle: `${count} ${count === 1 ? 'person' : 'people'}`,
       }
     },

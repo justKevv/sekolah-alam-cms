@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const aboutPersonType = defineType({
   name: 'aboutPerson',
@@ -14,12 +15,12 @@ export const aboutPersonType = defineType({
     defineField({
       name: 'jobTitle',
       title: 'Job Title',
-      type: 'string',
+      type: 'internationalizedArrayString',
     }),
     defineField({
       name: 'subtitle',
       title: 'Subtitle',
-      type: 'string',
+      type: 'internationalizedArrayString',
     }),
     defineField({
       name: 'image',
@@ -30,7 +31,7 @@ export const aboutPersonType = defineType({
         defineField({
           name: 'alt',
           title: 'Alternative Text',
-          type: 'string',
+          type: 'internationalizedArrayString',
         }),
       ],
     }),
@@ -44,7 +45,7 @@ export const aboutPersonType = defineType({
     prepare({title, subtitle, media}) {
       return {
         title: title || 'Untitled',
-        subtitle,
+        subtitle: localizedPreviewValue(subtitle),
         media,
       }
     },

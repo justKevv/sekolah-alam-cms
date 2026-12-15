@@ -1,38 +1,47 @@
 import {defineField, defineType} from 'sanity'
+import {sharedSlugField} from './documentIdentity'
+import {localizedPreviewValue} from './localizedPreview'
 
 export const programType = defineType({
   name: 'program',
   title: 'Program',
   type: 'document',
   fields: [
+    ...sharedSlugField('name'),
     defineField({
       name: 'name',
-      type: 'string',
+      title: 'Name',
+      type: 'internationalizedArrayString',
     }),
     defineField({
       name: 'title',
-      type: 'string',
+      title: 'Title',
+      type: 'internationalizedArrayString',
     }),
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'gallery',
+      title: 'Gallery',
       type: 'array',
       of: [
         defineField({
           name: 'galleryImage',
+          title: 'Gallery Image',
           type: 'object',
           fields: [
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
             }),
             defineField({
               name: 'alt',
-              type: 'string',
+              title: 'Alternative Text',
+              type: 'internationalizedArrayString',
             }),
           ],
         }),
@@ -46,7 +55,7 @@ export const programType = defineType({
     },
     prepare({title, media}) {
       return {
-        title: title || 'Untitled program',
+        title: localizedPreviewValue(title) || 'Untitled program',
         media,
       }
     },

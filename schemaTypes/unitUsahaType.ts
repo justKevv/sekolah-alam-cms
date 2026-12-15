@@ -7,11 +7,12 @@ export const unitUsahaType = defineType({
   fields: [
     defineField({
       name: 'description',
-      type: 'array',
-      of: [{type: 'block'}],
+      title: 'Description',
+      type: 'internationalizedArrayLocalizedPortableText',
     }),
     defineField({
       name: 'units',
+      title: 'Units',
       type: 'array',
       of: [
         {
@@ -20,15 +21,18 @@ export const unitUsahaType = defineType({
           fields: [
             defineField({
               name: 'name',
-              type: 'string',
+              title: 'Name',
+              type: 'internationalizedArrayString',
             }),
             defineField({
               name: 'image',
+              title: 'Image',
               type: 'image',
               fields: [
                 defineField({
                   name: 'alt',
-                  type: 'string',
+                  title: 'Alternative Text',
+                  type: 'internationalizedArrayString',
                 }),
               ],
             }),
